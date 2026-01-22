@@ -6,6 +6,7 @@ import {
 import { cn } from '@/lib/utils'
 import { NavLink } from 'react-router'
 
+
 export function Navbar() {
     return (
         <nav className="w-full border-b bg-background">
@@ -32,7 +33,7 @@ export function Navbar() {
                                         )
                                     }
                                 >
-                                    Home
+                                    The Best
                                 </NavLink>
                             </NavigationMenuItem>
 

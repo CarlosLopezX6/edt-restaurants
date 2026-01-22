@@ -12,4 +12,15 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    proxy: {
+      "/api": {
+        target:
+          "https://recruiting-datasets.s3.us-east-2.amazonaws.com",
+        changeOrigin: true,
+        rewrite: (path) =>
+          path.replace(/^\/api/, ""),
+      },
+    },
+  },
 })

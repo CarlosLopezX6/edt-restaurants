@@ -1,17 +1,20 @@
+import { Navbar } from "@/components/appUI/Navbar"
 import { Outlet } from "react-router"
-import { Navbar } from "@/components/Navbar"
+import { Footer } from "@/components/appUI/Footer"
+
 
 const AppLayout = () => {
     return (
-        <div className="flex">
-            <main className="w-full">
+        <div className="min-h-screen flex flex-col">
+      
+            <Navbar />
 
-                <Navbar />
-
-                <div className="px-4">
+                <main className="flex-1 px-4 md:px-36">
                     <Outlet />
-                </div>
-            </main>
+                </main>
+
+            <Footer />
+
         </div>
     )
 }

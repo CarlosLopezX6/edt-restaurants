@@ -1,7 +1,11 @@
+import { RestaurantsSection } from "@/components/restaurants/RestaurantsSection"
+
 
 const RestaurantsPage = () => {
     return (
-        <div>RestaurantsPage</div>
+        <>
+            <RestaurantsSection />
+        </>
     )
 }
 
