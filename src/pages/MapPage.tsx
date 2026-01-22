@@ -1,7 +1,11 @@
+import { MapSection } from "@/components/map/MapSection"
+
 
 const MapPage = () => {
     return (
-        <div>MapPage</div>
+        <>
+            <MapSection />
+        </>
     )
 }
 
