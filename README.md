@@ -1,7 +1,5 @@
 # Prueba Técnica EDT - Carlos Francisco López Juárez
 
----
-
 # 🍽️ Melp — Find the Best Restaurants Around You
 
 Melp is a modern **frontend web application** built as a technical challenge to showcase clean UI, solid architecture, and geospatial data handling. The app helps users explore, sort, and discover the **best restaurants in the city**, including smart recommendations based on location and radius.
