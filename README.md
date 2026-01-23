@@ -14,7 +14,7 @@ Melp is a modern **frontend web application** built as a technical challenge to 
 
 ## 📦 Repository
 
-👉 **GitHub Repository** (add your repo link here)
+👉 **GitHub Repository** (https://github.com/CarlosLopezX6/edt-restaurants)
 
 ---
 
@@ -79,7 +79,7 @@ For restaurants inside the selected area:
 
 ## ⚙️ Tech Stack
 
-* **React 18**
+* **React 19**
 * **TypeScript**
 * **Vite**
 * **React Router** (with lazy loading between pages)
@@ -109,17 +109,6 @@ Restaurant data provided via:
 * `GET https://recruiting-datasets.s3.us-east-2.amazonaws.com/data_melp.json`
 
 The dataset contains restaurant details including location, contact info, and ratings.
-
----
-
-## 🧑‍💻 Author
-
-**Carlos López**
-Frontend / Fullstack Developer
-
-> Built with ❤️, React, and a lot of coffee ☕
-
----
 
 ## 📌 Notes
 
