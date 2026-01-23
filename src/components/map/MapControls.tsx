@@ -32,7 +32,7 @@ export const MapControls = () => {
 
                 <div className="flex w-full flex-col gap-4 md:w-105">
                     <div>
-                        <p className="mb-2 text-sm font-medium">
+                        <p className="mb-3 md:mb-2 text-sm font-medium">
                             Radius: <span className="font-semibold">{ searchRadius } meters</span>
                         </p>
 

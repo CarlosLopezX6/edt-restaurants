@@ -13,7 +13,11 @@ export function Navbar() {
             <div className="mx-auto flex h-16 max-w-7xl items-center px-6">
         
                 <div className="flex items-center gap-2">
-                    <span className="text-2xl">🍽️</span>
+                    <img
+                        src="/vite.svg"
+                        alt="Melp logo"
+                        className="h-8 w-8"
+                    />
                     <span className="text-xl font-bold tracking-tight">
                         Melp
                     </span>

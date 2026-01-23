@@ -1,73 +1,133 @@
-# React + TypeScript + Vite
+# Prueba Técnica EDT - Carlos Francisco López Juárez
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+# 🍽️ Melp — Find the Best Restaurants Around You
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Melp is a modern **frontend web application** built as a technical challenge to showcase clean UI, solid architecture, and geospatial data handling. The app helps users explore, sort, and discover the **best restaurants in the city**, including smart recommendations based on location and radius.
 
-## React Compiler
+---
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## 🚀 Live Demo
 
-## Expanding the ESLint configuration
+👉 **Deployed on GitHub Pages** (add your link here)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📦 Repository
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+👉 **GitHub Repository** (add your repo link here)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## ✨ Features
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### ✅ Core Requirements
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+* 📊 **Beautiful and organized data table** of restaurants
+* 🔤 **Sort restaurants alphabetically (A–Z / Z–A)**
+* ⭐ **Sort restaurants by rating**
+* 📱 **Fully responsive design**
+* 🧭 **Client-side pagination** using TanStack Table
+* 🌐 **Deployed to GitHub Pages**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+### 🎁 Bonus 1 — Social Sharing
+
+* 👍 **Like on Facebook** button
+* 🔗 **Share restaurant website on Facebook**
+* Actions available per restaurant
+
+---
+
+### 🗺️ Bonus 2 — Geospatial Search & Statistics
+
+* 📍 Select a point on the map by clicking
+* 📏 Choose a **radius in meters**
+* 🔍 Search restaurants inside the selected area
+* 📌 Restaurants inside the radius are displayed with **custom markers**
+
+#### 📈 Statistical Insights
+
+For restaurants inside the selected area:
+
+* Total number of restaurants
+* Average rating
+* Standard deviation of ratings
+
+---
+
+### 🌟 Bonus 3 — Smart Recommendations
+
+* 🧠 Recommend **nearest restaurants** based on:
+
+  * Selected map point
+  * Radius
+  * Rating range
+* Dynamic results without unnecessary requests
+
+---
+
+## 🧩 Architecture Highlights
+
+* 🧠 **Global state management** with Zustand (map state, radius, results, stats)
+* 🧭 **Leaflet** for interactive maps and geospatial calculations
+* 📦 **TanStack Table** for powerful table features (sorting, pagination)
+* 🎨 **shadcn/ui + Tailwind CSS** for clean, accessible UI
+* ⚡ **Vite + React + TypeScript** for fast development and type safety
+
+---
+
+## ⚙️ Tech Stack
+
+* **React 18**
+* **TypeScript**
+* **Vite**
+* **React Router** (with lazy loading between pages)
+* **Tailwind CSS**
+* **shadcn/ui**
+* **TanStack Table**
+* **Zustand**
+* **Leaflet & React-Leaflet**
+* **Lucide Icons**
+* **Sonner (toast notifications)**
+
+---
+
+## 🧭 Performance & UX
+
+* ⚡ Lazy loading between routes
+* 🔔 Toast notifications for user feedback
+* 🎯 Controlled search actions (no unnecessary requests)
+* 🧼 Clean UI with clear visual hierarchy
+
+---
+
+## 🧪 Data Source
+
+Restaurant data provided via:
+
+* `GET https://recruiting-datasets.s3.us-east-2.amazonaws.com/data_melp.json`
+
+The dataset contains restaurant details including location, contact info, and ratings.
+
+---
+
+## 🧑‍💻 Author
+
+**Carlos López**
+Frontend / Fullstack Developer
+
+> Built with ❤️, React, and a lot of coffee ☕
+
+---
+
+## 📌 Notes
+
+* This project focuses on **frontend architecture, UX, and data visualization**
+* No backend was required; all computations are handled client-side
+* External libraries were used only when they added real value
+
+---
+
+Thank you for reviewing this project 🙌
+
