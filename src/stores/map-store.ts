@@ -81,11 +81,14 @@ export const useMapStore = create<MapState>()((set, get) => ({
         if (count == 0){
             showToast.info("No restaurants found in this area. Try increasing the radius.");
         } else {
-            showToast.success(
+           showToast.success(
                 count === 1
                     ? "1 restaurant found in this area"
-                    : `${count} restaurants found in this area`
-            );
+                    : `${count} restaurants found in this area. Check the statistics and restaurant results below the map.`,
+                {
+                    duration: 4500,
+                }
+            )
         }
 
 

@@ -1,14 +1,19 @@
-import { toast } from 'sonner';
+import { toast } from "sonner"
 
 
-const toastConfig = {
+const defaultToastConfig = {
     duration: 2500,
-    position: "top-center" as const, 
+    position: "top-center",
 }
 
+const buildConfig = (config?: any): any => ({
+    ...defaultToastConfig,
+    ...config,
+})
+
 export const showToast = {
-    info: ( message: string ) => toast.info( message, toastConfig ),
-    error: ( message: string ) => toast.error( message, toastConfig ),
-    success: ( message: string ) => toast.success( message, toastConfig ),
-    warning: ( message: string ) => toast.warning( message, toastConfig )
+    info: (message: string, config?: any) => toast.info(message, buildConfig(config)),
+    success: (message: string, config?: any) => toast.success(message, buildConfig(config)),
+    error: (message: string, config?: any) => toast.error(message, buildConfig(config)),
+    warning: (message: string, config?: any) => toast.warning(message, buildConfig(config)),
 }

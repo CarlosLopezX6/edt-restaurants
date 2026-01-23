@@ -26,12 +26,12 @@ export const MapSection = () => {
 
             <MapControls />
 
-            <RestaurantsResultsInMap />
-
             <Map 
                 centerPoint={{ lat: initialPoint.lat, lng: initialPoint.lng }} 
                 zoomLevel={ initialPoint.zoom } 
             />
+
+            <RestaurantsResultsInMap />
         </div>
     )
 }

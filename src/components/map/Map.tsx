@@ -3,7 +3,7 @@ import { useMapStore } from "@/stores/map-store";
 import { MapClickHandler } from "./MapClickHandler";
 import { MapBoundsHandler } from "./MapBoundsHandler";
 import { MapResetHandler } from "./MapResetHandler";
-import { restaurantIcon } from "@/helpers/map/mapIcons";
+import { restaurantIcon, userPositionIcon } from "@/helpers/map/mapIcons";
 
 
 interface Props {
@@ -37,7 +37,10 @@ export const Map = ({ centerPoint, zoomLevel }: Props) => {
 
                 { 
                     userPosition && 
-                        <Marker position={ userPosition }>
+                        <Marker 
+                            position={ userPosition }
+                            icon={ userPositionIcon }
+                        >
                             <Popup>
                                 You are here !
                             </Popup>
@@ -65,7 +68,7 @@ export const Map = ({ centerPoint, zoomLevel }: Props) => {
                                 restaurant.address.location.lat,
                                 restaurant.address.location.lng,
                             ]}
-                            icon={restaurantIcon}
+                            icon={ restaurantIcon }
                         >
                             <Popup>
                                 <div className="text-center">
