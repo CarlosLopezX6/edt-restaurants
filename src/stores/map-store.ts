@@ -1,30 +1,30 @@
 import { create } from 'zustand'
 import L from "leaflet"
+import { showToast } from '@/utils/showToast'
 import type { LatLngLiteral } from 'leaflet'
 import type { Restaurant, Stats } from '@/types/restaurant'
-import { showToast } from '@/utils/showToast'
 
 
 interface MapState {
 
     initialPoint: {
-        lat: number
-        lng: number 
-        zoom: number
+        lat: number;
+        lng: number; 
+        zoom: number;
     }
-    userPosition: LatLngLiteral | null
-    searchRadius: number
-    isSearching: boolean
-    restaurants: Restaurant[]
-    restaurantsInRadius: Restaurant[]
-    stats: Stats
+    userPosition: LatLngLiteral | null;
+    searchRadius: number;
+    isSearching: boolean;
+    restaurants: Restaurant[];
+    restaurantsInRadius: Restaurant[];
+    stats: Stats;
 
-    setUserPosition: (userPosition: LatLngLiteral) => void
-    setSearchRadius: (searchRadius: number) => void
-    setRestaurants: (restaurants: Restaurant[]) => void
+    setUserPosition: (userPosition: LatLngLiteral) => void;
+    setSearchRadius: (searchRadius: number) => void;
+    setRestaurants: (restaurants: Restaurant[]) => void;
 
-    searchRestaurants: () => void
-    resetMap: () => void
+    searchRestaurants: () => void;
+    resetMap: () => void;
 }
 
 export const useMapStore = create<MapState>()((set, get) => ({
@@ -47,17 +47,18 @@ export const useMapStore = create<MapState>()((set, get) => ({
         stdDeviation: 0
     },
 
+
     setUserPosition: (userPosition) => set({ userPosition }),
     setSearchRadius: (searchRadius) => set({ searchRadius }),
     setRestaurants: (restaurants) => set({ restaurants }),
 
     searchRestaurants: () => {
 
-        const { userPosition, searchRadius, restaurants } = get()
+        const { userPosition, searchRadius, restaurants } = get();
 
-        if (!userPosition) return
+        if (!userPosition) return;
 
-        set({ isSearching: true })
+        set({ isSearching: true });
 
         const results = restaurants.filter((restaurant) => {
             const distance = L
@@ -69,22 +70,22 @@ export const useMapStore = create<MapState>()((set, get) => ({
                     )
                 )
 
-            return distance <= searchRadius
-        })
+            return distance <= searchRadius;
+        });
 
-        const count = results.length
-        const average = results.reduce((sum, r) => sum + r.rating, 0) / count
-        const variance = results.reduce((sum, r) => { return sum + Math.pow(r.rating - average, 2) }, 0) / count
-        const stdDeviation = Math.sqrt(variance)
+        const count = results.length;
+        const average = results.reduce((sum, r) => sum + r.rating, 0) / count;
+        const variance = results.reduce((sum, r) => { return sum + Math.pow(r.rating - average, 2) }, 0) / count;
+        const stdDeviation = Math.sqrt(variance);
 
         if (count == 0){
-            showToast.info("No restaurants found in this area. Try increasing the radius.")
+            showToast.info("No restaurants found in this area. Try increasing the radius.");
         } else {
             showToast.success(
                 count === 1
                     ? "1 restaurant found in this area"
                     : `${count} restaurants found in this area`
-            )
+            );
         }
 
 
@@ -96,7 +97,7 @@ export const useMapStore = create<MapState>()((set, get) => ({
                 averageRating: Number(average.toFixed(1)),
                 stdDeviation: Number(stdDeviation.toFixed(2)),
             },
-        })
+        });
     },
 
     resetMap: () => {
@@ -108,7 +109,7 @@ export const useMapStore = create<MapState>()((set, get) => ({
                 averageRating: 0,
                 stdDeviation: 0
             },
-        })
+        });
         showToast.info("Map reset to initial view");
     }
 

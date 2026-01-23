@@ -10,7 +10,7 @@ export const MapClickHandler = () => {
         click(e) {
            setUserPosition(e.latlng)
         },
-    })
+    });
 
-    return null
+    return null;
 }

@@ -25,6 +25,7 @@ export const Map = ({ centerPoint, zoomLevel }: Props) => {
                 zoom={zoomLevel}
                 className="h-full w-full"
             >
+                
                 <TileLayer
                     attribution='&copy; OpenStreetMap contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -36,7 +37,7 @@ export const Map = ({ centerPoint, zoomLevel }: Props) => {
 
                 { 
                     userPosition && 
-                        <Marker position={userPosition}>
+                        <Marker position={ userPosition }>
                             <Popup>
                                 You are here !
                             </Popup>
@@ -46,12 +47,12 @@ export const Map = ({ centerPoint, zoomLevel }: Props) => {
                 {
                     userPosition && (
                         <Circle
-                            center={userPosition}
-                            radius={searchRadius}
+                            center={ userPosition }
+                            radius={ searchRadius }
                             pathOptions={{
-                            color: "#ef4444",
-                            fillColor: "#ef4444",
-                            fillOpacity: 0.15,
+                                color: "#ef4444",
+                                fillColor: "#ef4444",
+                                fillOpacity: 0.15,
                             }}
                         />
                 )}
@@ -59,7 +60,7 @@ export const Map = ({ centerPoint, zoomLevel }: Props) => {
                 {
                     restaurantsInRadius.map((restaurant) => (
                         <Marker
-                            key={restaurant.id}
+                            key={ restaurant.id }
                             position={[
                                 restaurant.address.location.lat,
                                 restaurant.address.location.lng,
@@ -68,8 +69,8 @@ export const Map = ({ centerPoint, zoomLevel }: Props) => {
                         >
                             <Popup>
                                 <div className="text-center">
-                                    <p className="font-semibold">{restaurant.name}</p>
-                                    <p className="text-sm">⭐ {restaurant.rating}</p>
+                                    <p className="font-semibold">{ restaurant.name }</p>
+                                    <p className="text-sm">⭐ { restaurant.rating }</p>
                                 </div>
                             </Popup>
                         </Marker>

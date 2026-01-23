@@ -1,18 +1,18 @@
-import type { ColumnDef } from "@tanstack/react-table"
-import type { Restaurant } from "@/types/restaurant"
 import { Button } from "@/components/ui/button"
-import { ArrowUpDown, Facebook, Share2, Star, ThumbsUp } from "lucide-react"
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { ArrowUpDown, Facebook, Share2, Star, ThumbsUp } from "lucide-react"
+import type { ColumnDef } from "@tanstack/react-table"
+import type { Restaurant } from "@/types/restaurant"
 
 
 const renderStars = (rating: number) => {
     
-    const fullStars = Math.round(rating)
+    const fullStars = Math.round( rating );
 
     return (
         <div className="flex items-center gap-1">
@@ -27,7 +27,7 @@ const renderStars = (rating: number) => {
                 />
             ))}
             <span className="ml-1 text-sm text-muted-foreground">
-                ({rating})
+                ({ rating })
             </span>
         </div>
     )
@@ -56,7 +56,7 @@ export const RestaurantsColumns: ColumnDef<Restaurant>[] = [
             )
         },
         cell: ({ row }) => (
-            <span className="font-medium">{row.original.name}</span>
+            <span className="font-medium">{ row.original.name }</span>
         ),
     },
     {
@@ -66,9 +66,9 @@ export const RestaurantsColumns: ColumnDef<Restaurant>[] = [
             const { site, email, phone } = row.original.contact
             return (
                 <div className="text-sm">
-                    <p>{site}</p>
+                    <p>{ site }</p>
                     <p className="text-muted-foreground">
-                        {email}, Phone: {phone}
+                        { email }, Phone: { phone }
                     </p>
                 </div>
             )
@@ -81,9 +81,9 @@ export const RestaurantsColumns: ColumnDef<Restaurant>[] = [
             const { street, city, state } = row.original.address
             return (
                 <div className="text-sm">
-                    <p>{street}</p>
+                    <p>{ street }</p>
                     <p className="text-muted-foreground">
-                        {city}, {state}
+                        { city }, { state }
                     </p>
                 </div>
             )
@@ -107,7 +107,7 @@ export const RestaurantsColumns: ColumnDef<Restaurant>[] = [
             const rating = row.getValue<number>(columnId)
             return rating >= value[0] && rating <= value[1]
         },
-        cell: ({ row }) => renderStars(row.original.rating),
+        cell: ({ row }) => renderStars( row.original.rating) ,
     },
     {
         id: "actions",

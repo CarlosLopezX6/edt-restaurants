@@ -33,7 +33,7 @@ export const MapControls = () => {
                 <div className="flex w-full flex-col gap-4 md:w-105">
                     <div>
                         <p className="mb-2 text-sm font-medium">
-                            Radius: <span className="font-semibold">{searchRadius} meters</span>
+                            Radius: <span className="font-semibold">{ searchRadius } meters</span>
                         </p>
 
                         <Slider
@@ -48,17 +48,17 @@ export const MapControls = () => {
                     
                     <div className="flex gap-3">
                         <Button
-                            onClick={searchRestaurants}
-                            disabled={!userPosition || isSearching}
+                            onClick={ searchRestaurants }
+                            disabled={ !userPosition || isSearching }
                             className="flex-1 gap-2 cursor-pointer"
                         >
                             <Search className="h-4 w-4" />
-                            {isSearching ? "Searching restaurants..." : "Search restaurants"}
+                            { isSearching ? "Searching restaurants..." : "Search restaurants" }
                         </Button>
                         <Button
                             variant="destructive"
-                            onClick={resetMap}
-                            disabled={!userPosition}
+                            onClick={ resetMap }
+                            disabled={ !userPosition }
                             className="gap-2 cursor-pointer"
                         >
                             <Trash2 className="h-4 w-4" />

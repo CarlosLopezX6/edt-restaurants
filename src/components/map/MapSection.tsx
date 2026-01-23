@@ -4,20 +4,20 @@ import { useMapStore } from '@/stores/map-store'
 import { SectionTitle } from '../appUI/SectionTitle'
 import { Map } from './Map'
 import { MapControls } from './MapControls'
-import { ResultsSummary } from './ResultsSummary'
+import { RestaurantsResultsInMap } from './RestaurantsResultsInMap'
 
 
 export const MapSection = () => {
 
-    const { data } = useRestaurants()
-    const { initialPoint, setRestaurants } = useMapStore()
+    const { data } = useRestaurants();
+    const { initialPoint, setRestaurants } = useMapStore();
 
 
     useEffect(() => {
         if (data) {
-            setRestaurants(data)
+            setRestaurants(data);
         }
-    }, [data, setRestaurants])
+    }, [data, setRestaurants]);
 
 
     return (
@@ -26,7 +26,7 @@ export const MapSection = () => {
 
             <MapControls />
 
-            <ResultsSummary />
+            <RestaurantsResultsInMap />
 
             <Map 
                 centerPoint={{ lat: initialPoint.lat, lng: initialPoint.lng }} 

@@ -10,7 +10,7 @@ export const RestaurantsSection = () => {
     const { data: restaurants, loading, error } = useRestaurants();
 
 
-    if (loading)
+    if ( loading )
         return (
             <div className="mt-20 flex flex-col items-center justify-center gap-2 animate-fadeIn">
                 <p className="text-lg font-medium text-muted-foreground">
@@ -20,20 +20,19 @@ export const RestaurantsSection = () => {
             </div>
         )
 
-    if (error)
+    if ( error )
         return (
             <div className="mt-20 flex items-center justify-center">
                 <p className="text-lg font-medium text-red-600">
-                    {error}
+                    { error }
                 </p>
             </div>
         )
 
-
     return (
         <div className="animate-fadeInUp">
             <SectionTitle title="Best Restaurants" />
-            <RestaurantsDataTable columns={RestaurantsColumns} data={restaurants} />
+            <RestaurantsDataTable columns={ RestaurantsColumns } data={ restaurants } />
         </div>
     )
 }

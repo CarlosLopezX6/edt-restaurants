@@ -6,13 +6,13 @@ import { useMapStore } from "@/stores/map-store"
 
 export const MapBoundsHandler = () => {
 
-    const map = useMap()
-    const { userPosition, restaurantsInRadius } = useMapStore()
+    const map = useMap();
+    const { userPosition, restaurantsInRadius } = useMapStore();
 
 
     useEffect(() => {
     
-        if (!userPosition || restaurantsInRadius.length === 0) return
+        if (!userPosition || restaurantsInRadius.length === 0) return;
 
         const points = [
             L.latLng(userPosition.lat, userPosition.lng),
@@ -24,13 +24,13 @@ export const MapBoundsHandler = () => {
             ),
         ]
 
-        const bounds = L.latLngBounds(points)
+        const bounds = L.latLngBounds(points);
 
         map.fitBounds(bounds, {
             padding: [60, 60],
-        })
+        });
 
-    }, [userPosition, restaurantsInRadius, map])
+    }, [userPosition, restaurantsInRadius, map]);
 
-    return null
+    return null;
 }
