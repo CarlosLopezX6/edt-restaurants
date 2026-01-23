@@ -10,7 +10,7 @@ Melp is a modern **frontend web application** built as a technical challenge to 
 
 ## 🚀 Live Demo
 
-👉 **Deployed on GitHub Pages** (add your link here)
+👉 **Deployed on GitHub Pages** (https://carloslopezx6.github.io/edt-restaurants/)
 
 ## 📦 Repository
 
