@@ -18,3 +18,9 @@ export interface Restaurant {
     },
     rating: number
 }
+
+export interface Stats {
+    count: number
+    averageRating: number
+    stdDeviation: number
+}

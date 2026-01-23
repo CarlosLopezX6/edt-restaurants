@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Restaurant } from '@/types/restaurant'
 import { sleep } from '@/utils/sleep'
+import { showToast } from '@/utils/showToast'
 
 
 const url = '/api/data_melp.json'
@@ -21,8 +22,10 @@ export function useRestaurants() {
             if (!res.ok) throw new Error('Error fetching data')
             const json = await res.json()
             setData(json)
+            showToast.success("We found some great places for you!");
         } catch (err) {
             setError('Could not load restaurants')
+            showToast.error("We couldn’t load the restaurant list");
         } finally {
             setLoading(false)
         }
