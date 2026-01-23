@@ -14,7 +14,7 @@ export function Navbar() {
         
                 <div className="flex items-center gap-2">
                     <img
-                        src="/vite.svg"
+                        src="./vite.svg"
                         alt="Melp logo"
                         className="h-8 w-8"
                     />

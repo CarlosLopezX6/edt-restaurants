@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import type { Restaurant } from '@/types/restaurant'
 import { sleep } from '@/utils/sleep'
 import { showToast } from '@/utils/showToast'
+import { RESTAURANTS_URL } from '@/config/api';
 
 
-const url = '/api/data_melp.json';
+const url = RESTAURANTS_URL;
 
 export function useRestaurants() {
 
