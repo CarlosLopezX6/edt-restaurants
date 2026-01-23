@@ -19,6 +19,7 @@ export function useRestaurants() {
 
         try {
             const res = await fetch(url);
+            
             if (!res.ok) throw new Error('Error fetching data');
             const json = await res.json();
             setData(json);
